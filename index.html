@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сталкрафт - Таймер Эмиссии</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js"></script>
+    <script src="scripts.js"></script>
+    <link rel="icon" type="image/x-icon" href="https://stalcraft.net/favicon.ico">
+</head>
+<body>
+    <script src="config.js"></script>
+    <script src="scripts.js"></script>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>☢️ Сталкрафт - Таймер Эмиссии</h1>
+                <p class="subtitle">Отслеживание времени событий эмиссии</p>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="api-section">
+                <h2>⚙️ Настройка API</h2>
+                <div class="api-config">
+                    <div class="input-group">
+                        <label for="token">Токен авторизации:</label>
+                        <input type="password" id="token" placeholder="Введите ваш Bearer token">
+                        <small>Токен можно получить в личном кабинете Stalcraft</small>
+                    </div>
+                    
+                    <div class="server-info">
+                        <div class="input-group">
+                            <label for="region">Регион:</label>
+                            <select id="region">
+                                <option value="global">Global</option>
+                                <option value="eu">EU</option>
+                                <option value="na">NA</option>
+                                <option value="ru">RU</option>
+                                <option value="sea">SEA</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn-fetch" onclick="fetchEmissionData()">
+                            🔄 Получить данные
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="status-section">
+                <h2>📊 Статус подключения</h2>
+                <div class="status-indicator" id="statusIndicator">
+                    <div class="status-dot"></div>
+                    <span class="status-text">Ожидание запроса...</span>
+                </div>
+                <div class="api-url" id="apiUrl"></div>
+            </section>
+
+            <section class="events-section">
+                <h2>⏰ Время событий эмиссии</h2>
+                <div class="events-display" id="eventsDisplay">
+                    <div class="event-placeholder">
+                        <p>Данные будут отображены здесь после запроса к API</p>
+                        <p>Используйте тестовые данные для демонстрации ↓</p>
+                        <button class="btn-test" onclick="loadTestData()">
+                            📋 Загрузить тестовые данные
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <section class="info-section">
+                <h2>ℹ️ Информация</h2>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h3>Что такое эмиссия?</h3>
+                        <p>Эмиссия - это событие в Сталкрафте, когда уровень радиации резко повышается, делая зоны опасными для нахождения.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Формат времени</h3>
+                        <p>API возвращает время в формате ISO 8601. Время автоматически конвертируется в ваш локальный часовой пояс.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Как получить токен?</h3>
+                        <p>Токен можно получить в личном кабинете на сайте Stalcraft или через OAuth авторизацию.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <p>Stalcraft Emission Timer © 2024 | Неофициальный инструмент</p>
+            <p class="disclaimer">Этот сайт не аффилирован с Stalcraft или EXBO. Все данные предоставляются "как есть".</p>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
